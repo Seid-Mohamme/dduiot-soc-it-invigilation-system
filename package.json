@@ -1,0 +1,35 @@
+{
+  "name": "ddu-invigilation-system",
+  "version": "4.0.0",
+  "private": true,
+  "description": "University Examination Invigilation Management System - multi-department, role-based, with approval workflow (Vercel or Netlify + PostgreSQL)",
+  "scripts": {
+    "install-all": "npm install && npm install --prefix client",
+    "dev": "concurrently -n API,WEB -c blue,yellow \"npm run server\" \"npm run client\"",
+    "server": "nodemon --watch server --watch api server/server.js",
+    "client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "node server/server.js",
+    "seed": "node database/seed/seed.js",
+    "seed:admin": "node database/seed/seed.js --users-only",
+    "test": "node --test --test-concurrency=1 server/tests/api.test.js",
+    "db:setup": "node database/setup.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.10.1",
+    "serverless-http": "^3.2.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}
